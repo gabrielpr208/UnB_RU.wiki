@@ -46,6 +46,99 @@
 
 **Arquivo de especificação:** `features/recarga_saldo.feature`.
 
+### 2.3. Visualização de extrato
+
+**História de usuário:** Como estudante, quero visualizar meu extrato de recargas e histórico de refeições, para ter controle sobre meus gastos e utilizações.
+
+**Regras de negócio:**
+- Apenas o estudante titular da conta pode consultar seu extrato.
+- O extrato deve apresentar as recargas e os registros de refeições.
+- Cada movimentação deve conter tipo, valor, data e hora.
+- As movimentações devem ser exibidas em ordem cronológica decrescente, da mais recente para a mais antiga.
+- Caso não existam movimentações, o sistema deve apresentar a mensagem "Sem movimentações por enquanto".
+- Caso o usuário não esteja autenticado, ele deverá ser redirecionado à página de login.
+
+**Cenários de aceitação:**
+- Visualização de extrato com movimentações.
+- Visualização de extrato vazio.
+- Tentativa de consulta sem autenticação.
+
+**Arquivo de especificação:** `features/extrato.feature`.
+
+**Pull Request:** [PR #3 — Visualização de extrato](https://github.com/gabrielpr208/UnB_RU/pull/3).
+
+### 2.4. Autenticação de funcionário
+
+**História de usuário:** Como funcionário do restaurante, quero fazer login na aplicação de controle, para autenticar minha sessão e operar o sistema de forma segura.
+
+**Regras de negócio:**
+- Apenas funcionários podem acessar a aplicação de controle.
+- A autenticação deve ser realizada utilizando SIAPE e senha.
+- Credenciais incorretas devem impedir o acesso ao sistema.
+- A mensagem de erro deve ser genérica, sem indicar se o SIAPE ou a senha está incorreto.
+- Estudantes não podem acessar a aplicação de controle destinada aos funcionários.
+
+**Cenários de aceitação:**
+- Login realizado com credenciais válidas.
+- Tentativa de login com SIAPE ou senha incorretos.
+- Tentativa de login com campos vazios.
+- Tentativa de login com SIAPE em formato inválido.
+- Tentativa de acesso à aplicação de controle por um estudante.
+
+**Arquivo de especificação:** `features/autenticacao_funcionario.feature`.
+
+**Pull Request:** [PR #4 — Autenticação de funcionário](https://github.com/gabrielpr208/UnB_RU/pull/4).
+
+
+### 2.5. Configuração de ponto de acesso
+
+**História de usuário:** Como funcionário do restaurante, quero selecionar o ponto de acesso em que vou operar após realizar o login, para que o sistema aplique as regras e registre os logs corretamente.
+
+**Regras de negócio:**
+- O ponto de acesso corresponde à catraca de um restaurante em que o funcionário está operando.
+- A identificação do ponto de acesso deve considerar a unidade operacional (campus) e o número da catraca.
+- O número da catraca deve conter exatamente 2 dígitos.
+- A unidade operacional informada deve existir no sistema.
+- A catraca selecionada deve existir na unidade operacional.
+- Uma configuração inválida deve impedir o acesso à aplicação de controle, mantendo o funcionário na tela de seleção do ponto de acesso.
+
+**Cenários de aceitação:**
+- Configuração bem-sucedida de um ponto de acesso existente.
+- Tentativa de configuração com número de catraca inválido.
+- Tentativa de configuração com catraca inexistente.
+- Tentativa de configuração com unidade operacional inexistente.
+- Tentativa de configuração com campos obrigatórios vazios.
+
+**Arquivo de especificação:** `features/configuracao_ponto_acesso.feature`.
+
+**Pull Request:** [PR #5 — Configuração de ponto de acesso](https://github.com/gabrielpr208/UnB_RU/pull/5).
+
+
+### 2.6. Validação de entrada
+
+**História de usuário:** Como estudante, quero passar pela catraca apresentando minha identificação, para que minha entrada seja liberada e o valor da refeição seja debitado do meu saldo.
+
+**Regras de negócio:**
+- A identificação apresentada deve corresponder à matrícula de um estudante cadastrado.
+- O estudante deve possuir saldo maior ou igual ao valor da refeição para ter a entrada autorizada.
+- Quando a entrada for autorizada, a catraca deverá ser liberada.
+- O valor da refeição somente deverá ser debitado quando a catraca for liberada.
+- Caso o saldo seja insuficiente, a entrada deverá ser recusada e o saldo permanecerá inalterado.
+- Identificações inválidas ou não cadastradas deverão impedir a liberação da catraca.
+
+**Cenários de aceitação:**
+- Entrada autorizada com identificação válida e saldo suficiente.
+- Entrada recusada por saldo insuficiente.
+- Tentativa de entrada com matrícula de tamanho inválido.
+- Tentativa de entrada com caracteres não numéricos.
+- Tentativa de entrada com identificação vazia.
+- Tentativa de entrada com matrícula não cadastrada.
+
+**Arquivo de especificação:** `features/validacao_entrada.feature`.
+
+**Pull Request:** [PR #6 — Validação de entrada](https://github.com/gabrielpr208/UnB_RU/pull/6).
+
+
 
 ## 3. Distribuição de responsabilidades
 
