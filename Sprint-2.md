@@ -32,14 +32,14 @@ O modelo de dados que orienta a implementação está em [`docs/modelo_er.md`](h
 | 3 | Extrato e histórico de refeições | `extrato.feature` | Gabriel Pinto | [#43](https://github.com/gabrielpr208/UnB_RU/pull/43) | Integrada |
 | 4 | Autenticação do funcionário | `autenticacao_funcionario.feature` | Gabriel Pinto | [#44](https://github.com/gabrielpr208/UnB_RU/pull/44) | Integrada |
 | 5 | Configuração de ponto de acesso | `configuracao_ponto_acesso.feature` | Gabriel Pinto | [#48](https://github.com/gabrielpr208/UnB_RU/pull/48) | Integrada |
-| 6 | Validação de entrada | `validacao_entrada.feature` | _a preencher_ | — | Em andamento |
-| 7 | Histórico da catraca | `historico_catraca.feature` | — | — | Não iniciada (depende da 6) |
+| 6 | Validação de entrada | `validacao_entrada.feature` | Lucas Mendes | [#53](https://github.com/gabrielpr208/UnB_RU/pull/53) | Integrada |
+| 7 | Histórico da catraca | `historico_catraca.feature` | Lucas Mendes | [#56](https://github.com/gabrielpr208/UnB_RU/pull/56) | Integrada |
 | 8.1 | Gerência de restaurantes | `gerencia_restaurantes.feature` | Antonio Coelho | [#46](https://github.com/gabrielpr208/UnB_RU/pull/46) | Integrada |
 | 8.2 | Gerência de catracas | `gerencia_catracas.feature` | Antonio Coelho | [#49](https://github.com/gabrielpr208/UnB_RU/pull/49) | Integrada |
-| 9 | Relatório global de acessos | `relatorio_global.feature` | — | — | Não iniciada (depende da 6) |
+| 9 | Relatório global de acessos | `relatorio_global.feature` | Antonio Coelho | [#54](https://github.com/gabrielpr208/UnB_RU/pull/54) | Integrada |
 | 10 | Cardápio da refeição atual | `cardapio_refeicao_atual.feature` | Antonio Coelho | [#45](https://github.com/gabrielpr208/UnB_RU/pull/45) | Integrada |
 | 11 | PDF do histórico do estudante | `pdf_historico_estudante.feature` | Antonio Coelho | [#50](https://github.com/gabrielpr208/UnB_RU/pull/50) | Integrada |
-| 12 | PDF do relatório de operação | `pdf_relatorio.feature` | — | — | Não iniciada (depende da 9) |
+| 12 | PDF do relatório de operação | `pdf_relatorio.feature` | Antonio Coelho | [#55](https://github.com/gabrielpr208/UnB_RU/pull/55) | Integrada |
 
 Também foram integrados: a correção de conflitos de merge ([#47](https://github.com/gabrielpr208/UnB_RU/pull/47), Gabriel Pinto), a correção do comentário da rota do cardápio ([#51](https://github.com/gabrielpr208/UnB_RU/pull/51), Antonio Coelho) e um teste adicional da regra de nome único de restaurante ([#52](https://github.com/gabrielpr208/UnB_RU/pull/52), Antonio Coelho). O modelo ER definitivo foi elaborado por Lucas Mendes.
 
@@ -163,6 +163,60 @@ Também foram integrados: a correção de conflitos de merge ([#47](https://gith
 **Responsável:** Antonio Coelho · **PR:** [#50](https://github.com/gabrielpr208/UnB_RU/pull/50)
 
 
+### 4.10. Validação de entrada (6)
+
+**História de usuário:** Como estudante, quero passar pela catraca apresentando minha identificação, para que minha entrada seja liberada e a refeição debitada do meu saldo.
+
+**Regras de negócio:** a identificação deve ser a matrícula de um estudante cadastrado; o saldo deve ser maior ou igual ao preço da refeição; o débito só acontece quando a catraca é liberada; só as entradas liberadas são registradas no histórico da catraca.
+
+**Implementação:**
+- Model `PrecoRefeicao`: preço de cada refeição. O preço cobrado é o da refeição em andamento, pelos horários do `HorarioDeRefeicao`.
+- `ValidacaoEntrada`: confere a matrícula e o saldo, debita o saldo e registra o acesso numa transação.
+- Cada `Acesso` passa a guardar a catraca em que aconteceu.
+- Tela "Operar catraca" (`Controle::EntradasController`, em `/controle/entrada`), que exige um ponto de acesso configurado e mostra se a catraca foi liberada ou continua bloqueada.
+
+**Responsável:** Lucas Mendes · **PR:** [#53](https://github.com/gabrielpr208/UnB_RU/pull/53)
+
+### 4.11. Histórico da catraca (7)
+
+**História de usuário:** Como funcionário, quero ver o histórico dos acessos registrados apenas na catraca que estou gerenciando, para fazer auditorias e conferências locais.
+
+**Regras de negócio:** o histórico é só da catraca do ponto de acesso atual; mostra a identificação do estudante, a data e a hora; do acesso mais recente para o mais antigo.
+
+**Implementação:** `Controle::HistoricosController` em `/controle/historico`, com a aba "Histórico". Sem catraca configurada, o funcionário é levado à configuração do ponto de acesso.
+
+**Responsável:** Lucas Mendes · **PR:** [#56](https://github.com/gabrielpr208/UnB_RU/pull/56)
+
+### 4.12. Relatório global de acessos (9)
+
+**História de usuário:** Como administrador, quero ver o histórico completo dos acessos, podendo filtrar e agrupar por restaurante e por catraca, para ter uma visão gerencial da operação.
+
+**Regras de negócio:** do acesso mais recente para o mais antigo; o filtro por catraca exige um restaurante selecionado e mostra só as catracas dele; o agrupamento mostra o total de cada restaurante ou catraca; filtros sem resultados mostram uma mensagem informativa.
+
+**Implementação:**
+- Model `RelatorioAcessos`: filtros, ordenação e totais agrupados.
+- `Controle::RelatoriosController` em `/controle/relatorio`, só para administradores, com a aba "Relatório".
+- O filtro de catraca se atualiza ao trocar o restaurante. Sem JavaScript, basta clicar em "Filtrar".
+
+**Testes:** `spec/models/relatorio_acessos_spec.rb`, `spec/requests/controle/relatorios_spec.rb` e `features/step_definitions/relatorio_global_steps.rb`.
+
+**Responsável:** Antonio Coelho · **PR:** [#54](https://github.com/gabrielpr208/UnB_RU/pull/54)
+
+### 4.13. PDF do relatório de operação (12)
+
+**História de usuário:** Como administrador geral, quero exportar o Relatório Global de Operação, para fins de auditoria interna.
+
+**Regras de negócio:** só administradores podem gerar o relatório; para cada acesso, exibe estudante, restaurante, catraca, data e hora, do mais recente para o mais antigo; exibe o total de cada restaurante, inclusive os sem acessos, e o total geral.
+
+**Implementação:**
+- `RelatorioPdf`: herda o `DocumentoPdf` da funcionalidade 11. Traz os totais por restaurante, com o total geral, e todos os acessos.
+- Botão "Exportar relatório global (PDF)" na tela do relatório (`/controle/relatorio/pdf`). O relatório é sempre global e ignora os filtros da tela.
+- Um funcionário que não é administrador recebe "Acesso restrito a administrador geral".
+
+**Testes:** `spec/requests/controle/relatorio_pdf_spec.rb` e `features/step_definitions/pdf_relatorio_steps.rb`.
+
+**Responsável:** Antonio Coelho · **PR:** [#55](https://github.com/gabrielpr208/UnB_RU/pull/55)
+
 ## 5. Testes
 
 Os testes são executados com:
@@ -176,8 +230,8 @@ Situação da branch `sprint-2` em 15/11/2026:
 
 | Suíte | Resultado |
 |---|---|
-| RSpec | 583 exemplos, 0 falhas |
-| Cucumber | 113 cenários passando, 0 falhas; 23 cenários sem passos definidos, das funcionalidades 6, 7, 9 e 12 |
+| RSpec | 634 exemplos, 0 falhas |
+| Cucumber | 136 cenários, todos passando (790 passos) |
 
 
 ## 6. Organização do trabalho
@@ -197,7 +251,7 @@ As tarefas são acompanhadas no quadro do GitHub Projects, com as colunas:
 | Backlog | Funcionalidade especificada, ainda não iniciada |
 | Doing | Em desenvolvimento ou com Pull Request aberto |
 | Done | Pull Request integrado à `sprint-2` |
-| Accepted | Funcionalidade validada pelo Product Owner |
+| Accepted | Funcionalidade conferida por um integrante |
 
 Cada funcionalidade tem duas issues: uma de implementação e uma de testes.
 
@@ -221,7 +275,5 @@ Os integrantes revisaram e são capazes de explicar o código gerado.
 
 | Atividade | Situação |
 |---|---|
-| Validação de entrada (6) | Em andamento |
-| Histórico da catraca (7), relatório global (9) e PDF do relatório (12) | Não iniciadas; dependem da 6 |
 | Atualização do kanban | Pendente |
 | Branch de versão da Sprint 2 | Pendente |
