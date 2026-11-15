@@ -38,7 +38,7 @@ O modelo de dados que orienta a implementação está em [`docs/modelo_er.md`](h
 | 8.2 | Gerência de catracas | `gerencia_catracas.feature` | Antonio Coelho | [#49](https://github.com/gabrielpr208/UnB_RU/pull/49) | Integrada |
 | 9 | Relatório global de acessos | `relatorio_global.feature` | — | — | Não iniciada (depende da 6) |
 | 10 | Cardápio da refeição atual | `cardapio_refeicao_atual.feature` | Antonio Coelho | [#45](https://github.com/gabrielpr208/UnB_RU/pull/45) | Integrada |
-| 11 | PDF do histórico do estudante | `pdf_historico_estudante.feature` | Antonio Coelho | [#50](https://github.com/gabrielpr208/UnB_RU/pull/50) | Em revisão |
+| 11 | PDF do histórico do estudante | `pdf_historico_estudante.feature` | Antonio Coelho | [#50](https://github.com/gabrielpr208/UnB_RU/pull/50) | Integrada |
 | 12 | PDF do relatório de operação | `pdf_relatorio.feature` | — | — | Não iniciada (depende da 9) |
 
 Também foram integrados: a correção de conflitos de merge ([#47](https://github.com/gabrielpr208/UnB_RU/pull/47), Gabriel Pinto), a correção do comentário da rota do cardápio ([#51](https://github.com/gabrielpr208/UnB_RU/pull/51), Antonio Coelho) e um teste adicional da regra de nome único de restaurante ([#52](https://github.com/gabrielpr208/UnB_RU/pull/52), Antonio Coelho). O modelo ER definitivo foi elaborado por Lucas Mendes.
@@ -146,7 +146,7 @@ Também foram integrados: a correção de conflitos de merge ([#47](https://gith
 
 **Responsável:** Antonio Coelho · **PRs:** [#45](https://github.com/gabrielpr208/UnB_RU/pull/45), [#51](https://github.com/gabrielpr208/UnB_RU/pull/51)
 
-### 4.9. PDF do histórico do estudante (11) — em revisão
+### 4.9. PDF do histórico do estudante (11)
 
 **História de usuário:** Como estudante, quero exportar meu extrato e histórico de refeições em PDF, para controlar melhor minhas finanças.
 
@@ -172,14 +172,12 @@ bundle exec rspec
 bundle exec cucumber
 ```
 
-Situação da branch `sprint-2` em 15/11/2026, antes da integração do PR #50:
+Situação da branch `sprint-2` em 15/11/2026:
 
 | Suíte | Resultado |
 |---|---|
-| RSpec | 575 exemplos, 0 falhas |
-| Cucumber | 110 cenários passando, 0 falhas; 26 cenários sem passos definidos, das funcionalidades 6, 7, 9 e 12 |
-
-O PR #50 acrescenta os testes do PDF do extrato.
+| RSpec | 583 exemplos, 0 falhas |
+| Cucumber | 113 cenários passando, 0 falhas; 23 cenários sem passos definidos, das funcionalidades 6, 7, 9 e 12 |
 
 
 ## 6. Organização do trabalho
@@ -223,7 +221,6 @@ Os integrantes revisaram e são capazes de explicar o código gerado.
 
 | Atividade | Situação |
 |---|---|
-| Revisão e integração do PR #50 (PDF do extrato) | Em revisão |
 | Validação de entrada (6) | Em andamento |
 | Histórico da catraca (7), relatório global (9) e PDF do relatório (12) | Não iniciadas; dependem da 6 |
 | Atualização do kanban | Pendente |
