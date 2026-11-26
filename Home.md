@@ -9,6 +9,7 @@ Sistema do Restaurante Universitário da UnB, desenvolvido em Ruby on Rails na d
 
 - [Sprint 1](Sprint-1): organização da equipe, especificações BDD e fluxo de trabalho
 - [Sprint 2](Sprint-2): implementação das funcionalidades, responsáveis, testes e uso de IA
+- [Sprint 3](Sprint-3): refatoração (complexidade ciclomática, ABC Score), cobertura dos testes e documentação com RDoc
 
 ## Links
 
